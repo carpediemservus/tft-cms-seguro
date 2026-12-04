@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Categorías</h1>
+<ul>{% for c in categories %}<li>{{ c.name }} <form method="post" action="{% url 'articles:category_delete' c.pk %}" class="inline">{% csrf_token %}<button type="submit">Borrar</button></form></li>{% endfor %}</ul>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Crear</button></form>
+{% endblock %}

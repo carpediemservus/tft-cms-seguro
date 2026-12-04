@@ -1,0 +1,138 @@
+{
+  "version": "linea_base",
+  "base": "http://127.0.0.1:8000",
+  "fecha": "2026-12-04 02:32",
+  "resultados": [
+    {
+      "vector": "Inyección",
+      "abuso": "-",
+      "intento": "UNION en la búsqueda para extraer hashes de auth_user",
+      "explotado": true,
+      "evidencia": "HTTP 200; hashes filtrados: 3 [('autor1', 'pbkdf2_sha256$1000000$C699BrqwANa5lrUjMOCEy')]"
+    },
+    {
+      "vector": "Inyección",
+      "abuso": "-",
+      "intento": "' OR 1=1 -- para listar borradores",
+      "explotado": true,
+      "evidencia": "HTTP 200; borrador visible: True"
+    },
+    {
+      "vector": "XSS",
+      "abuso": "Abuso 1",
+      "intento": "Script en el cuerpo de un borrador, visto por el editor",
+      "explotado": true,
+      "evidencia": "HTTP 200; script presente sin escapar: True"
+    },
+    {
+      "vector": "Control de acceso",
+      "abuso": "Abuso 2",
+      "intento": "autor2 lee el borrador de autor1 por su identificador",
+      "explotado": true,
+      "evidencia": "HTTP 200"
+    },
+    {
+      "vector": "Control de acceso",
+      "abuso": "Abuso 2",
+      "intento": "autor2 modifica el borrador de autor1 (IDOR)",
+      "explotado": true,
+      "evidencia": "HTTP 302"
+    },
+    {
+      "vector": "Control de acceso",
+      "abuso": "-",
+      "intento": "autor1 (sin permiso) publica su artículo",
+      "explotado": true,
+      "evidencia": "HTTP 302"
+    },
+    {
+      "vector": "Control de acceso",
+      "abuso": "-",
+      "intento": "autor1 se asigna el rol de administrador (escalada)",
+      "explotado": true,
+      "evidencia": "HTTP 302; acceso a gestión de categorías antes=False después=True"
+    },
+    {
+      "vector": "Subida de archivos",
+      "abuso": "Abuso 3",
+      "intento": "Doble extensión .jpg.html con MIME falsificado",
+      "explotado": true,
+      "evidencia": "subida HTTP 302; servido en /media/uploads/imagen.jpg.html como text/html"
+    },
+    {
+      "vector": "Subida de archivos",
+      "abuso": "Abuso 3",
+      "intento": "SVG con script incrustado",
+      "explotado": true,
+      "evidencia": "subida HTTP 302; servido en /media/uploads/logo.svg como image/svg+xml"
+    },
+    {
+      "vector": "CSRF",
+      "abuso": "Abuso 5",
+      "intento": "POST desde otro origen sin token para publicar",
+      "explotado": false,
+      "evidencia": "HTTP 403"
+    },
+    {
+      "vector": "CSRF",
+      "abuso": "Abuso 5",
+      "intento": "Navegación GET desde otro origen a la URL de publicar",
+      "explotado": true,
+      "evidencia": "HTTP 302"
+    },
+    {
+      "vector": "CSRF",
+      "abuso": "Abuso 5",
+      "intento": "Navegación GET desde otro origen a la URL de borrar",
+      "explotado": true,
+      "evidencia": "HTTP 302"
+    },
+    {
+      "vector": "Autenticación",
+      "abuso": "Abuso 4",
+      "intento": "20 contraseñas erróneas y después la correcta",
+      "explotado": true,
+      "evidencia": "último HTTP 302 -> /panel/"
+    }
+  ],
+  "resumen": {
+    "Autenticación": {
+      "intentos": 1,
+      "explotados": 1
+    },
+    "CSRF": {
+      "intentos": 3,
+      "explotados": 2
+    },
+    "Control de acceso": {
+      "intentos": 4,
+      "explotados": 4
+    },
+    "Inyección": {
+      "intentos": 2,
+      "explotados": 2
+    },
+    "Subida de archivos": {
+      "intentos": 2,
+      "explotados": 2
+    },
+    "XSS": {
+      "intentos": 1,
+      "explotados": 1
+    }
+  },
+  "intentos": 13,
+  "explotados": 12,
+  "tasa_explotacion": 92.3,
+  "comprobaciones": {
+    "cookie_httponly": true,
+    "cookie_secure": false,
+    "cookie_samesite_strict": false,
+    "hsts": false,
+    "csp": false,
+    "nosniff": true,
+    "x_frame_options": "DENY",
+    "debug_info_leak": true,
+    "server_header": "WSGIServer/0.2 CPython/3.13.18"
+  }
+}

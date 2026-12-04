@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Artículos publicados</h1>
+<form method="get" class="search">
+  <input type="search" name="q" value="{{ query }}" placeholder="Buscar" maxlength="100">
+  <select name="categoria"><option value="">Todas las categorías</option>
+  {% for c in categories %}<option value="{{ c.slug }}"{% if c.slug == current_category %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+  </select>
+  <button type="submit">Filtrar</button>
+</form>
+{% for a in articles %}
+  <article class="card"><h2><a href="{% url 'articles:detail' a.pk %}">{{ a.title }}</a></h2>
+  <p class="meta">{{ a.category }} · {{ a.author.username }} · {{ a.published_at|date:"d/m/Y" }}</p></article>
+{% empty %}<p>No hay artículos.</p>{% endfor %}
+{% endblock %}

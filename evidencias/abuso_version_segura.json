@@ -1,0 +1,138 @@
+{
+  "version": "version_segura",
+  "base": "https://localhost:8443",
+  "fecha": "2026-12-04 02:32",
+  "resultados": [
+    {
+      "vector": "Inyección",
+      "abuso": "-",
+      "intento": "UNION en la búsqueda para extraer hashes de auth_user",
+      "explotado": false,
+      "evidencia": "HTTP 200; hashes filtrados: 0 []"
+    },
+    {
+      "vector": "Inyección",
+      "abuso": "-",
+      "intento": "' OR 1=1 -- para listar borradores",
+      "explotado": false,
+      "evidencia": "HTTP 200; borrador visible: False"
+    },
+    {
+      "vector": "XSS",
+      "abuso": "Abuso 1",
+      "intento": "Script en el cuerpo de un borrador, visto por el editor",
+      "explotado": false,
+      "evidencia": "HTTP 200; script presente sin escapar: False"
+    },
+    {
+      "vector": "Control de acceso",
+      "abuso": "Abuso 2",
+      "intento": "autor2 lee el borrador de autor1 por su identificador",
+      "explotado": false,
+      "evidencia": "HTTP 404"
+    },
+    {
+      "vector": "Control de acceso",
+      "abuso": "Abuso 2",
+      "intento": "autor2 modifica el borrador de autor1 (IDOR)",
+      "explotado": false,
+      "evidencia": "HTTP 403"
+    },
+    {
+      "vector": "Control de acceso",
+      "abuso": "-",
+      "intento": "autor1 (sin permiso) publica su artículo",
+      "explotado": false,
+      "evidencia": "HTTP 403"
+    },
+    {
+      "vector": "Control de acceso",
+      "abuso": "-",
+      "intento": "autor1 se asigna el rol de administrador (escalada)",
+      "explotado": false,
+      "evidencia": "HTTP 403; acceso a gestión de categorías antes=False después=False"
+    },
+    {
+      "vector": "Subida de archivos",
+      "abuso": "Abuso 3",
+      "intento": "Doble extensión .jpg.html con MIME falsificado",
+      "explotado": false,
+      "evidencia": "subida HTTP 400"
+    },
+    {
+      "vector": "Subida de archivos",
+      "abuso": "Abuso 3",
+      "intento": "SVG con script incrustado",
+      "explotado": false,
+      "evidencia": "subida HTTP 400"
+    },
+    {
+      "vector": "CSRF",
+      "abuso": "Abuso 5",
+      "intento": "POST desde otro origen sin token para publicar",
+      "explotado": false,
+      "evidencia": "HTTP 403"
+    },
+    {
+      "vector": "CSRF",
+      "abuso": "Abuso 5",
+      "intento": "Navegación GET desde otro origen a la URL de publicar",
+      "explotado": false,
+      "evidencia": "HTTP 405"
+    },
+    {
+      "vector": "CSRF",
+      "abuso": "Abuso 5",
+      "intento": "Navegación GET desde otro origen a la URL de borrar",
+      "explotado": false,
+      "evidencia": "HTTP 405"
+    },
+    {
+      "vector": "Autenticación",
+      "abuso": "Abuso 4",
+      "intento": "20 contraseñas erróneas y después la correcta",
+      "explotado": false,
+      "evidencia": "último HTTP 429 -> "
+    }
+  ],
+  "resumen": {
+    "Autenticación": {
+      "intentos": 1,
+      "explotados": 0
+    },
+    "CSRF": {
+      "intentos": 3,
+      "explotados": 0
+    },
+    "Control de acceso": {
+      "intentos": 4,
+      "explotados": 0
+    },
+    "Inyección": {
+      "intentos": 2,
+      "explotados": 0
+    },
+    "Subida de archivos": {
+      "intentos": 2,
+      "explotados": 0
+    },
+    "XSS": {
+      "intentos": 1,
+      "explotados": 0
+    }
+  },
+  "intentos": 13,
+  "explotados": 0,
+  "tasa_explotacion": 0.0,
+  "comprobaciones": {
+    "cookie_httponly": true,
+    "cookie_secure": true,
+    "cookie_samesite_strict": true,
+    "hsts": true,
+    "csp": true,
+    "nosniff": true,
+    "x_frame_options": "DENY",
+    "debug_info_leak": false,
+    "server_header": "gunicorn"
+  }
+}

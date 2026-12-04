@@ -1,0 +1,8 @@
+{% load static %}<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>CMS (línea base)</title>
+<link rel="stylesheet" href="{% static 'css/site.css' %}"></head><body>
+<header class="top"><a class="brand" href="{% url 'list' %}">CMS línea base</a><nav>
+{% if user.is_authenticated %}<a href="{% url 'dashboard' %}">Mi panel</a>
+{% if perms.cms.add_category %}<a href="{% url 'categories' %}">Categorías</a>{% endif %}
+<form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button type="submit">Salir</button></form>
+{% else %}<a href="{% url 'login' %}">Entrar</a> <a href="{% url 'register' %}">Registrarse</a>{% endif %}
+</nav></header><main>{% block content %}{% endblock %}</main></body></html>

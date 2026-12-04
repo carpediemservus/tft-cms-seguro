@@ -1,0 +1,302 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.16.1",
+	"@generated": "Fri, 4 Dec 2026 02:26:09",
+	"site":[ 
+		{
+			"@name": "https://localhost:8443",
+			"@host": "localhost",
+			"@port": "8443",
+			"@ssl": "true",
+			"alerts": [ 
+				{
+					"pluginid": "10098",
+					"alertRef": "10098",
+					"alert": "Cross-Domain Misconfiguration",
+					"name": "Cross-Domain Misconfiguration",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.</p>",
+					"instances":[ 
+						{
+							"id": "4",
+							"uri": "https://localhost:8443/static/css/site.css",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						}
+					],
+					"count": "1",
+					"solution": "<p>Ensure that sensitive data is not available in an unauthenticated manner (using IP address white-listing, for instance).</p><p>Configure the \"Access-Control-Allow-Origin\" HTTP header to a more restrictive set of domains, or remove all CORS headers entirely, to allow the web browser to enforce the Same Origin Policy (SOP) in a more restrictive manner.</p>",
+					"otherinfo": "<p>The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.</p>",
+					"reference": "<p>https://vulncat.fortify.com/en/detail?id=desc.config.dotnet.html5_overly_permissive_cors_policy</p>",
+					"cweid": "264",
+					"wascid": "14",
+					"sourceid": "19"
+				},
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Authentication Request Identified",
+					"name": "Authentication Request Identified",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+					"instances":[ 
+						{
+							"id": "27",
+							"uri": "https://localhost:8443/cuenta/entrar/",
+							"method": "POST",
+							"param": "username",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=username\nuserValue=ZAP\npasswordParam=password\nreferer=https://localhost:8443/cuenta/entrar/\ncsrfToken=csrfmiddlewaretoken"
+						},
+						{
+							"id": "16",
+							"uri": "https://localhost:8443/cuenta/registro/",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "password1",
+							"otherinfo": "userParam=email\nuserValue=zaproxy@example.com\npasswordParam=password1\nreferer=https://localhost:8443/cuenta/registro/\ncsrfToken=csrfmiddlewaretoken"
+						}
+					],
+					"count": "2",
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>userParam=username</p><p>userValue=ZAP</p><p>passwordParam=password</p><p>referer=https://localhost:8443/cuenta/entrar/</p><p>csrfToken=csrfmiddlewaretoken</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "36"
+				},
+				{
+					"pluginid": "10015",
+					"alertRef": "10015",
+					"alert": "Re-examine Cache-control Directives",
+					"name": "Re-examine Cache-control Directives",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>The cache-control header has not been set properly or is missing, allowing the browser and proxies to cache content. For static assets like css, js, or image files this might be intended, however, the resources should be reviewed to ensure that no sensitive content will be cached.</p>",
+					"instances":[ 
+						{
+							"id": "0",
+							"uri": "https://localhost:8443/",
+							"method": "GET",
+							"param": "cache-control",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "https://localhost:8443/?categoria=eventos&q",
+							"method": "GET",
+							"param": "cache-control",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "https://localhost:8443/articulos/1/",
+							"method": "GET",
+							"param": "cache-control",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "https://localhost:8443/cuenta/registro/",
+							"method": "GET",
+							"param": "cache-control",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "4",
+					"solution": "<p>For secure content, ensure the cache-control HTTP header is set with \"no-cache, no-store, must-revalidate\". If an asset should be cached consider setting the directives \"public, max-age, immutable\".</p>",
+					"otherinfo": "",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#web-content-caching</p><p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cache-Control</p><p>https://grayduck.mn/2021/09/13/cache-control-recommendations/</p>",
+					"cweid": "525",
+					"wascid": "13",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10112",
+					"alertRef": "10112",
+					"alert": "Session Management Response Identified",
+					"name": "Session Management Response Identified",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The given response has been identified as containing a session management token. The 'Other Info' field contains a set of header tokens that can be used in the Header Based Session Management Method. If the request is in a context which has a Session Management Method set to \"Auto-Detect\" then this rule will change the session management to use the tokens identified.</p>",
+					"instances":[ 
+						{
+							"id": "3",
+							"uri": "https://localhost:8443/cuenta/entrar/",
+							"method": "GET",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "pScC4w957rI7EJ7aOZrMpje1odxP1uVg",
+							"otherinfo": "\ncookie:csrftoken"
+						},
+						{
+							"id": "6",
+							"uri": "https://localhost:8443/cuenta/registro/",
+							"method": "GET",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "pScC4w957rI7EJ7aOZrMpje1odxP1uVg",
+							"otherinfo": "\ncookie:csrftoken"
+						},
+						{
+							"id": "28",
+							"uri": "https://localhost:8443/cuenta/entrar/",
+							"method": "POST",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "pScC4w957rI7EJ7aOZrMpje1odxP1uVg",
+							"otherinfo": "\ncookie:csrftoken"
+						},
+						{
+							"id": "17",
+							"uri": "https://localhost:8443/cuenta/registro/",
+							"method": "POST",
+							"param": "csrftoken",
+							"attack": "",
+							"evidence": "pScC4w957rI7EJ7aOZrMpje1odxP1uVg",
+							"otherinfo": "\ncookie:csrftoken"
+						}
+					],
+					"count": "4",
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p></p><p>cookie:csrftoken</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "13"
+				},
+				{
+					"pluginid": "10031",
+					"alertRef": "10031",
+					"alert": "User Controllable HTML Element Attribute (Potential XSS)",
+					"name": "User Controllable HTML Element Attribute (Potential XSS)",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
+					"instances":[ 
+						{
+							"id": "8",
+							"uri": "https://localhost:8443/?categoria=eventos&q",
+							"method": "GET",
+							"param": "categoria",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://localhost:8443/?categoria=eventos&q\n\nappears to include user input in:\na(n) [option] tag [value] attribute\n\nThe user input found was:\ncategoria=eventos\n\nThe user-controlled value was:\neventos"
+						},
+						{
+							"id": "25",
+							"uri": "https://localhost:8443/cuenta/entrar/",
+							"method": "POST",
+							"param": "password",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://localhost:8443/cuenta/entrar/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\npassword=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "26",
+							"uri": "https://localhost:8443/cuenta/entrar/",
+							"method": "POST",
+							"param": "username",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://localhost:8443/cuenta/entrar/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nusername=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "12",
+							"uri": "https://localhost:8443/cuenta/registro/",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://localhost:8443/cuenta/registro/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nemail=zaproxy@example.com\n\nThe user-controlled value was:\nzaproxy@example.com"
+						},
+						{
+							"id": "9",
+							"uri": "https://localhost:8443/cuenta/registro/",
+							"method": "POST",
+							"param": "password1",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://localhost:8443/cuenta/registro/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\npassword1=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "13",
+							"uri": "https://localhost:8443/cuenta/registro/",
+							"method": "POST",
+							"param": "password1",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://localhost:8443/cuenta/registro/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\npassword1=ZAP\n\nThe user-controlled value was:\nzaproxy@example.com"
+						},
+						{
+							"id": "10",
+							"uri": "https://localhost:8443/cuenta/registro/",
+							"method": "POST",
+							"param": "password2",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://localhost:8443/cuenta/registro/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\npassword2=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "14",
+							"uri": "https://localhost:8443/cuenta/registro/",
+							"method": "POST",
+							"param": "password2",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://localhost:8443/cuenta/registro/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\npassword2=ZAP\n\nThe user-controlled value was:\nzaproxy@example.com"
+						},
+						{
+							"id": "11",
+							"uri": "https://localhost:8443/cuenta/registro/",
+							"method": "POST",
+							"param": "username",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://localhost:8443/cuenta/registro/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nusername=ZAP\n\nThe user-controlled value was:\nzap"
+						},
+						{
+							"id": "15",
+							"uri": "https://localhost:8443/cuenta/registro/",
+							"method": "POST",
+							"param": "username",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttps://localhost:8443/cuenta/registro/\n\nappears to include user input in:\na(n) [input] tag [value] attribute\n\nThe user input found was:\nusername=ZAP\n\nThe user-controlled value was:\nzaproxy@example.com"
+						}
+					],
+					"count": "10",
+					"solution": "<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>",
+					"otherinfo": "<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p><p></p><p>https://localhost:8443/?categoria=eventos&q</p><p></p><p>appears to include user input in:</p><p>a(n) [option] tag [value] attribute</p><p></p><p>The user input found was:</p><p>categoria=eventos</p><p></p><p>The user-controlled value was:</p><p>eventos</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
+					"cweid": "20",
+					"wascid": "20",
+					"sourceid": "28"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

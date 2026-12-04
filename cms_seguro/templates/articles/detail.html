@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<article>
+  <h1>{{ article.title }}</h1>
+  <p class="meta">{{ article.category }} · {{ article.author.username }} · {{ article.get_status_display }}</p>
+  {# El cuerpo se filtró con lista blanca al guardarlo (RNF5); es el único uso de safe. #}
+  <div class="body">{{ article.body|safe }}</div>
+  {% for img in article.images.all %}<img src="{% url 'articles:image' img.id %}" alt="Imagen del artículo">{% endfor %}
+</article>
+{% if can_edit %}<p><a href="{% url 'articles:edit' article.pk %}">Editar</a></p>{% endif %}
+{% if perms.articles.publish_article and not article.is_published %}
+<form method="post" action="{% url 'articles:publish' article.pk %}">{% csrf_token %}<button type="submit">Publicar</button></form>
+{% endif %}
+{% endblock %}

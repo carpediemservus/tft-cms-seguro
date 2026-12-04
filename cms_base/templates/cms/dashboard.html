@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h1>Mi panel</h1><p><a href="{% url 'create' %}">Nuevo artículo</a></p>
+<ul>{% for a in articles %}<li><a href="{% url 'detail' a.pk %}">{{ a.title }}</a> ({{ a.status }})</li>{% endfor %}</ul>{% endblock %}

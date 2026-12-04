@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Usuarios y roles</h1>
+<table><tr><th>Usuario</th><th>Rol actual</th><th>Cambiar rol</th></tr>
+{% for u in users %}<tr><td>{{ u.username }}</td><td>{% for g in u.groups.all %}{{ g.name }}{% endfor %}</td>
+<td>{% if u != user %}<form method="post" action="{% url 'articles:user_role' u.pk %}" class="inline">{% csrf_token %}{{ form.role }} {{ form.password }}<button type="submit">Aplicar</button></form>{% endif %}</td></tr>{% endfor %}
+</table>
+{% endblock %}

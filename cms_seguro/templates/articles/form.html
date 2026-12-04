@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Guardar</button></form>
+{% if article %}
+<h2>Imágenes</h2>
+{% for img in article.images.all %}<img class="thumb" src="{% url 'articles:image' img.id %}" alt="">{% endfor %}
+<form method="post" enctype="multipart/form-data" action="{% url 'articles:upload' article.pk %}">{% csrf_token %}{{ upload_form.as_p }}<button type="submit">Subir</button></form>
+{% endif %}
+{% endblock %}

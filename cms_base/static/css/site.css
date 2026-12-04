@@ -1,0 +1,12 @@
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;color:#222;background:#f6f7f9}
+.top{display:flex;justify-content:space-between;align-items:center;background:#0b4f6c;color:#fff;padding:.8rem 1.5rem}
+.top a,.top button{color:#fff;margin-left:1rem;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
+.brand{font-weight:700;margin-left:0!important}
+main{max-width:860px;margin:1.5rem auto;padding:0 1rem}
+.card{background:#fff;padding:.8rem 1.2rem;margin:.8rem 0;border-radius:6px;border:1px solid #e1e4e8}
+.meta{color:#666;font-size:.9rem}
+.inline{display:inline}
+table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid #ddd;padding:.4rem;text-align:left}
+.msg{padding:.5rem;background:#e7f3ef;border-left:4px solid #2a8;}.msg.error{background:#fbeaea;border-color:#c33}
+.thumb{max-width:160px;margin:.3rem}article img{max-width:100%}
+input,select,textarea{font:inherit;padding:.3rem}textarea{width:100%}

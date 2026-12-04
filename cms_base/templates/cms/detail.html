@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<article><h1>{{ article.title }}</h1>
+<div class="body">{{ article.body|safe }}</div>
+{% for img in article.images.all %}<a href="{{ img.file.url }}">{{ img.file.name }}</a>{% endfor %}</article>
+{% if article.author == user %}<a href="{% url 'edit' article.pk %}">Editar</a>{% endif %}
+{% if perms.cms.publish_article %}<form method="post" action="{% url 'publish' article.pk %}">{% csrf_token %}<button>Publicar</button></form>{% endif %}
+{% endblock %}

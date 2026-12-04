@@ -1,0 +1,23 @@
+name: CI seguridad
+on: [pull_request, push]
+jobs:
+  version-segura:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cms_seguro
+    env:
+      DJANGO_SECRET_KEY: ci-only-not-secret-${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Pruebas unitarias y de integración
+        run: coverage run manage.py test && coverage report --fail-under=80
+      - name: Análisis estático (Bandit)
+        run: bandit -r . -x ./*/tests.py,./*/migrations -lll
+      - name: Análisis de dependencias (pip-audit)
+        run: pip-audit -r requirements.txt
+      - name: Comprobación de despliegue
+        run: python manage.py check --deploy --fail-level WARNING

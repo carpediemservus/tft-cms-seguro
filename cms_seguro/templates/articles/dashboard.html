@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Mi panel</h1>
+{% if perms.articles.add_article %}<p><a href="{% url 'articles:create' %}">Nuevo artículo</a></p>{% endif %}
+<table><tr><th>Título</th><th>Autor</th><th>Estado</th><th></th></tr>
+{% for a in articles %}<tr><td><a href="{% url 'articles:detail' a.pk %}">{{ a.title }}</a></td><td>{{ a.author.username }}</td><td>{{ a.get_status_display }}</td>
+<td><form method="post" action="{% url 'articles:delete' a.pk %}" class="inline">{% csrf_token %}<button type="submit">Borrar</button></form></td></tr>
+{% empty %}<tr><td colspan="4">Sin artículos.</td></tr>{% endfor %}
+</table>
+{% endblock %}

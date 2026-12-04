@@ -1,0 +1,12 @@
+.env
+*.sqlite3
+db.sqlite3
+logs/
+private_uploads/
+staticfiles/
+__pycache__/
+.coverage
+htmlcov/
+certs/
+.venv/
+venv/

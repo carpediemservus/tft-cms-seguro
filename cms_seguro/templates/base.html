@@ -1,0 +1,31 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}CMS seguro{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+<script src="{% static 'js/password.js' %}" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{% url 'articles:list' %}">CMS seguro</a>
+  <nav>
+    {% if user.is_authenticated %}
+      <a href="{% url 'articles:dashboard' %}">Mi panel</a>
+      <a href="{% url 'password_change' %}">Cambiar contraseña</a>
+      {% if perms.articles.add_category %}<a href="{% url 'articles:categories' %}">Categorías</a>{% endif %}
+      {% if perms.auth.change_user %}<a href="{% url 'articles:users' %}">Usuarios</a>{% endif %}
+      <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button type="submit">Salir ({{ user.username }})</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Entrar</a> <a href="{% url 'register' %}">Registrarse</a>
+    {% endif %}
+  </nav>
+</header>
+<main>
+  {% for m in messages %}<p class="msg {{ m.tags }}">{{ m }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="foot"><a href="{% url 'privacy' %}">Aviso de privacidad</a></footer>
+</body>
+</html>

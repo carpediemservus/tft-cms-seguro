@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h1>Categorías</h1><ul>{% for c in categories %}<li>{{ c.name }}</li>{% endfor %}</ul>
+<form method="post">{% csrf_token %}<input name="name"><input name="slug"><button>Crear</button></form>{% endblock %}

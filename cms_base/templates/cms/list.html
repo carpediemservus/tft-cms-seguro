@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h1>Artículos publicados</h1>
+<form method="get"><input type="search" name="q" value="{{ query }}"><button type="submit">Buscar</button></form>
+{% for r in rows %}<article class="card"><h2><a href="{% url 'detail' r.0 %}">{{ r.1 }}</a></h2><p class="meta">{{ r.2 }}</p></article>{% empty %}<p>No hay artículos.</p>{% endfor %}
+{% endblock %}

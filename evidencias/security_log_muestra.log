@@ -1,0 +1,49 @@
+2026-12-04 02:32:55,852 INFO event=login_ok user=autor1 ip=127.0.0.1 detail=
+2026-12-04 02:32:56,027 INFO event=login_ok user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:56,183 INFO event=login_ok user=editor1 ip=127.0.0.1 detail=
+2026-12-04 02:32:56,365 INFO event=access_denied user=autor2 ip=127.0.0.1 detail=editar artículo 2
+2026-12-04 02:32:56,410 INFO event=access_denied user=autor1 ip=127.0.0.1 detail=publicar artículo 3
+2026-12-04 02:32:56,469 INFO event=access_denied user=autor1 ip=127.0.0.1 detail=cambiar rol del usuario 1
+2026-12-04 02:32:56,536 INFO event=upload_rejected user=autor1 ip=127.0.0.1 detail=Nombre de archivo no permitido (doble extensión).
+2026-12-04 02:32:56,617 INFO event=upload_rejected user=autor1 ip=127.0.0.1 detail=El archivo no es una imagen válida.
+2026-12-04 02:32:56,730 INFO event=method_rejected user=editor1 ip=127.0.0.1 detail=GET /articulos/4/publicar/
+2026-12-04 02:32:56,757 INFO event=method_rejected user=editor1 ip=127.0.0.1 detail=GET /articulos/4/borrar/
+2026-12-04 02:32:56,911 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,054 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,201 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,341 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,491 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,493 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,525 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,526 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,557 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,558 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,586 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,587 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,617 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,618 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,648 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,649 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,679 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,680 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,713 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,714 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,747 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,748 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,778 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,779 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,809 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,810 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,839 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,841 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,870 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,872 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,939 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,940 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:57,988 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:57,990 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:58,042 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:58,043 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:58,089 INFO event=lockout user=autor2 ip=127.0.0.1 detail=bloqueo por intentos fallidos
+2026-12-04 02:32:58,090 INFO event=login_failed user=autor2 ip=127.0.0.1 detail=
+2026-12-04 02:32:58,263 INFO event=login_ok user=editor1 ip=127.0.0.1 detail=

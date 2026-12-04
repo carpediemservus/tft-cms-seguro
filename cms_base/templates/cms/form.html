@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}<h1>Artículo</h1>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Guardar</button></form>
+{% if article %}<form method="post" enctype="multipart/form-data" action="{% url 'upload' article.pk %}">{% csrf_token %}{{ upload_form.as_p }}<button>Subir</button></form>{% endif %}
+{% endblock %}

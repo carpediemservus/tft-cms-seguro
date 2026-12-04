@@ -1,0 +1,1063 @@
+{
+ "total_l1": 128,
+ "seguro_inicial": [
+  68,
+  20,
+  40,
+  77.3
+ ],
+ "seguro": [
+  82,
+  6,
+  40,
+  93.2
+ ],
+ "base": [
+  34,
+  54,
+  40,
+  38.6
+ ],
+ "corregidos": [
+  "V2.1.1",
+  "V2.1.2",
+  "V2.1.5",
+  "V2.1.6",
+  "V3.4.4",
+  "V8.2.1",
+  "V2.1.8",
+  "V2.1.12",
+  "V2.2.3",
+  "V2.5.5",
+  "V3.7.1",
+  "V8.3.3",
+  "V11.1.3",
+  "V14.5.1"
+ ],
+ "detalle": [
+  {
+   "req": "V2.1.1",
+   "capitulo": "Authentication",
+   "seguro_inicial": "N",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Mínimo de 12 caracteres en la versión segura; 8 en la línea base"
+  },
+  {
+   "req": "V2.1.2",
+   "capitulo": "Authentication",
+   "seguro_inicial": "N",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Validador de longitud máxima de 128 caracteres solo en la versión segura"
+  },
+  {
+   "req": "V2.1.3",
+   "capitulo": "Authentication",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Argon2/PBKDF2 no truncan la contraseña"
+  },
+  {
+   "req": "V2.1.4",
+   "capitulo": "Authentication",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Se admite cualquier carácter Unicode"
+  },
+  {
+   "req": "V2.1.5",
+   "capitulo": "Authentication",
+   "seguro_inicial": "N",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Cambio de contraseña disponible solo en la versión segura"
+  },
+  {
+   "req": "V2.1.6",
+   "capitulo": "Authentication",
+   "seguro_inicial": "N",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "El cambio exige la contraseña actual (PasswordChangeView)"
+  },
+  {
+   "req": "V2.1.7",
+   "capitulo": "Authentication",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "CommonPasswordValidator: lista local de contraseñas comunes"
+  },
+  {
+   "req": "V2.1.8",
+   "capitulo": "Authentication",
+   "seguro_inicial": "N",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Indicador de fortaleza en el formulario (password.js); no existe en la línea base"
+  },
+  {
+   "req": "V2.1.9",
+   "capitulo": "Authentication",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Sin reglas de composición"
+  },
+  {
+   "req": "V2.1.10",
+   "capitulo": "Authentication",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Sin rotación periódica"
+  },
+  {
+   "req": "V2.1.11",
+   "capitulo": "Authentication",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Se permite pegar y usar gestores de contraseñas"
+  },
+  {
+   "req": "V2.1.12",
+   "capitulo": "Authentication",
+   "seguro_inicial": "N",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Botón para mostrar u ocultar la contraseña"
+  },
+  {
+   "req": "V2.2.1",
+   "capitulo": "Authentication",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "django-axes bloquea tras 5 intentos; la línea base no limita"
+  },
+  {
+   "req": "V2.2.2",
+   "capitulo": "Authentication",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay autenticadores por SMS o correo"
+  },
+  {
+   "req": "V2.2.3",
+   "capitulo": "Authentication",
+   "seguro_inicial": "N",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Aviso por correo al cambiar la contraseña o el rol"
+  },
+  {
+   "req": "V2.3.1",
+   "capitulo": "Authentication",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay contraseñas generadas por el sistema"
+  },
+  {
+   "req": "V2.5.1",
+   "capitulo": "Authentication",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay recuperación de cuenta"
+  },
+  {
+   "req": "V2.5.2",
+   "capitulo": "Authentication",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "No hay preguntas secretas ni pistas"
+  },
+  {
+   "req": "V2.5.3",
+   "capitulo": "Authentication",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay recuperación de cuenta"
+  },
+  {
+   "req": "V2.5.4",
+   "capitulo": "Authentication",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "No existen cuentas compartidas ni por defecto"
+  },
+  {
+   "req": "V2.5.5",
+   "capitulo": "Authentication",
+   "seguro_inicial": "N",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Aviso por correo al cambiar la contraseña"
+  },
+  {
+   "req": "V2.5.6",
+   "capitulo": "Authentication",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay recuperación de cuenta"
+  },
+  {
+   "req": "V2.7.1",
+   "capitulo": "Authentication",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay autenticación fuera de banda"
+  },
+  {
+   "req": "V2.7.2",
+   "capitulo": "Authentication",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay autenticación fuera de banda"
+  },
+  {
+   "req": "V2.7.3",
+   "capitulo": "Authentication",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay autenticación fuera de banda"
+  },
+  {
+   "req": "V2.7.4",
+   "capitulo": "Authentication",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay autenticación fuera de banda"
+  },
+  {
+   "req": "V2.8.1",
+   "capitulo": "Authentication",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay OTP"
+  },
+  {
+   "req": "V3.1.1",
+   "capitulo": "Session Management",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "El identificador de sesión solo viaja en cookie"
+  },
+  {
+   "req": "V3.2.1",
+   "capitulo": "Session Management",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Django regenera la sesión al autenticar (prueba de rotación)"
+  },
+  {
+   "req": "V3.2.2",
+   "capitulo": "Session Management",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Claves de sesión aleatorias de 32 caracteres"
+  },
+  {
+   "req": "V3.2.3",
+   "capitulo": "Session Management",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Cookie sin atributo Secure en la línea base"
+  },
+  {
+   "req": "V3.3.1",
+   "capitulo": "Session Management",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "El cierre de sesión invalida la sesión en el servidor"
+  },
+  {
+   "req": "V3.3.2",
+   "capitulo": "Session Management",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Sesión de 2 h que expira al cerrar el navegador; 2 semanas en la línea base"
+  },
+  {
+   "req": "V3.4.1",
+   "capitulo": "Session Management",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Atributo Secure"
+  },
+  {
+   "req": "V3.4.2",
+   "capitulo": "Session Management",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Atributo HttpOnly"
+  },
+  {
+   "req": "V3.4.3",
+   "capitulo": "Session Management",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "SameSite=Strict (segura) / Lax por defecto (línea base)"
+  },
+  {
+   "req": "V3.4.4",
+   "capitulo": "Session Management",
+   "seguro_inicial": "N",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Prefijo __Host- en las cookies de sesión y CSRF"
+  },
+  {
+   "req": "V3.4.5",
+   "capitulo": "Session Management",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "Dominio dedicado"
+  },
+  {
+   "req": "V3.7.1",
+   "capitulo": "Session Management",
+   "seguro_inicial": "N",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "El cambio de rol exige la contraseña del administrador"
+  },
+  {
+   "req": "V4.1.1",
+   "capitulo": "Access Control",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Autorización en la capa de servicios; la línea base solo oculta botones"
+  },
+  {
+   "req": "V4.1.2",
+   "capitulo": "Access Control",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "En la línea base cualquier usuario cambia roles"
+  },
+  {
+   "req": "V4.1.3",
+   "capitulo": "Access Control",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Roles con permisos mínimos aplicados en el servidor"
+  },
+  {
+   "req": "V4.1.5",
+   "capitulo": "Access Control",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Denegación por defecto ante cualquier fallo de autorización"
+  },
+  {
+   "req": "V4.2.1",
+   "capitulo": "Access Control",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "IDOR bloqueado (prueba P03)"
+  },
+  {
+   "req": "V4.2.2",
+   "capitulo": "Access Control",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "La línea base acepta GET en acciones que modifican datos"
+  },
+  {
+   "req": "V4.3.1",
+   "capitulo": "Access Control",
+   "seguro_inicial": "N",
+   "seguro": "N",
+   "base": "N",
+   "justificacion": "El panel de administración no tiene doble factor"
+  },
+  {
+   "req": "V4.3.2",
+   "capitulo": "Access Control",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "La línea base muestra la página de depuración con las rutas"
+  },
+  {
+   "req": "V5.1.1",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "QueryDict de Django y formularios"
+  },
+  {
+   "req": "V5.1.2",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "ModelForm con campos explícitos"
+  },
+  {
+   "req": "V5.1.3",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "La línea base usa request.POST y parámetros sin validar"
+  },
+  {
+   "req": "V5.1.4",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Tipos y longitudes definidos en formularios y modelos"
+  },
+  {
+   "req": "V5.1.5",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "LoginView solo redirige a destinos del propio sitio"
+  },
+  {
+   "req": "V5.2.1",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Filtrado con lista blanca (nh3)"
+  },
+  {
+   "req": "V5.2.2",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Longitudes máximas en título, cuerpo y búsqueda"
+  },
+  {
+   "req": "V5.2.3",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No se envía correo"
+  },
+  {
+   "req": "V5.2.4",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Sin eval() ni ejecución dinámica"
+  },
+  {
+   "req": "V5.2.5",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Las plantillas no admiten código del usuario"
+  },
+  {
+   "req": "V5.2.6",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "El servidor no realiza peticiones salientes"
+  },
+  {
+   "req": "V5.2.7",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "SVG rechazado en la versión segura; servido tal cual en la línea base"
+  },
+  {
+   "req": "V5.2.8",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No se admite Markdown ni CSS del usuario"
+  },
+  {
+   "req": "V5.3.1",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Escape automático; la línea base usa |safe sin filtrar"
+  },
+  {
+   "req": "V5.3.2",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "UTF-8 en toda la aplicación"
+  },
+  {
+   "req": "V5.3.3",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "XSS almacenado explotable en la línea base"
+  },
+  {
+   "req": "V5.3.4",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "SQL por concatenación en la línea base"
+  },
+  {
+   "req": "V5.3.5",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "Siempre hay mecanismos parametrizados"
+  },
+  {
+   "req": "V5.3.6",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No se procesa JSON"
+  },
+  {
+   "req": "V5.3.7",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay LDAP"
+  },
+  {
+   "req": "V5.3.8",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No se ejecutan comandos del sistema"
+  },
+  {
+   "req": "V5.3.9",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Sin inclusión de archivos por ruta del usuario"
+  },
+  {
+   "req": "V5.3.10",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No se procesa XML"
+  },
+  {
+   "req": "V5.5.1",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No se serializan objetos en el cliente"
+  },
+  {
+   "req": "V5.5.2",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No se procesa XML"
+  },
+  {
+   "req": "V5.5.3",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No se deserializan datos no confiables"
+  },
+  {
+   "req": "V5.5.4",
+   "capitulo": "Validation, Sanitization and Encoding",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay JavaScript propio"
+  },
+  {
+   "req": "V6.2.1",
+   "capitulo": "Stored Cryptography",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay criptografía propia"
+  },
+  {
+   "req": "V7.1.1",
+   "capitulo": "Error Handling and Logging",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "No se registran contraseñas (prueba de registro)"
+  },
+  {
+   "req": "V7.1.2",
+   "capitulo": "Error Handling and Logging",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Solo usuario, IP y acción"
+  },
+  {
+   "req": "V7.4.1",
+   "capitulo": "Error Handling and Logging",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Páginas de error genéricas; la línea base muestra trazas"
+  },
+  {
+   "req": "V8.2.1",
+   "capitulo": "Data Protection",
+   "seguro_inicial": "N",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Cache-Control: no-store en páginas autenticadas"
+  },
+  {
+   "req": "V8.2.2",
+   "capitulo": "Data Protection",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "No se usa almacenamiento del navegador"
+  },
+  {
+   "req": "V8.2.3",
+   "capitulo": "Data Protection",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Las cookies se invalidan al cerrar sesión"
+  },
+  {
+   "req": "V8.3.1",
+   "capitulo": "Data Protection",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Credenciales en el cuerpo de peticiones POST"
+  },
+  {
+   "req": "V8.3.2",
+   "capitulo": "Data Protection",
+   "seguro_inicial": "N",
+   "seguro": "N",
+   "base": "N",
+   "justificacion": "No hay exportación ni borrado de datos por el usuario"
+  },
+  {
+   "req": "V8.3.3",
+   "capitulo": "Data Protection",
+   "seguro_inicial": "N",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Aviso de privacidad y consentimiento obligatorio al registrarse"
+  },
+  {
+   "req": "V8.3.4",
+   "capitulo": "Data Protection",
+   "seguro_inicial": "N",
+   "seguro": "N",
+   "base": "N",
+   "justificacion": "No hay política formal de datos sensibles"
+  },
+  {
+   "req": "V9.1.1",
+   "capitulo": "Communication",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "HTTPS obligatorio con HSTS; la línea base usa HTTP"
+  },
+  {
+   "req": "V9.1.2",
+   "capitulo": "Communication",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "Configuración TLS del servidor fuera del alcance"
+  },
+  {
+   "req": "V9.1.3",
+   "capitulo": "Communication",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "Configuración TLS del servidor fuera del alcance"
+  },
+  {
+   "req": "V10.3.1",
+   "capitulo": "Malicious Code",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "Sin actualización automática"
+  },
+  {
+   "req": "V10.3.2",
+   "capitulo": "Malicious Code",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Sin recursos externos; CSP self en la versión segura"
+  },
+  {
+   "req": "V10.3.3",
+   "capitulo": "Malicious Code",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "Sin dependencias de DNS"
+  },
+  {
+   "req": "V11.1.1",
+   "capitulo": "Business Logic",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "En la línea base un autor publica sin revisión"
+  },
+  {
+   "req": "V11.1.2",
+   "capitulo": "Business Logic",
+   "seguro_inicial": "N",
+   "seguro": "N",
+   "base": "N",
+   "justificacion": "Sin límites de ritmo salvo en el inicio de sesión"
+  },
+  {
+   "req": "V11.1.3",
+   "capitulo": "Business Logic",
+   "seguro_inicial": "N",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Máximo de 20 artículos por usuario y hora"
+  },
+  {
+   "req": "V11.1.4",
+   "capitulo": "Business Logic",
+   "seguro_inicial": "N",
+   "seguro": "N",
+   "base": "N",
+   "justificacion": "Antiautomatización solo en el inicio de sesión"
+  },
+  {
+   "req": "V11.1.5",
+   "capitulo": "Business Logic",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Reglas de negocio del modelo de amenazas"
+  },
+  {
+   "req": "V12.1.1",
+   "capitulo": "Files and Resources",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Límite de 2 MB"
+  },
+  {
+   "req": "V12.3.1",
+   "capitulo": "Files and Resources",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Django normaliza el nombre; la versión segura lo ignora"
+  },
+  {
+   "req": "V12.3.2",
+   "capitulo": "Files and Resources",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Sin LFI por nombre de archivo"
+  },
+  {
+   "req": "V12.3.3",
+   "capitulo": "Files and Resources",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Sin RFI por nombre de archivo"
+  },
+  {
+   "req": "V12.3.4",
+   "capitulo": "Files and Resources",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay JSON/JSONP"
+  },
+  {
+   "req": "V12.3.5",
+   "capitulo": "Files and Resources",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No se ejecutan comandos con metadatos"
+  },
+  {
+   "req": "V12.4.1",
+   "capitulo": "Files and Resources",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Fuera de la raíz web (segura) / servidos desde /media/ (base)"
+  },
+  {
+   "req": "V12.4.2",
+   "capitulo": "Files and Resources",
+   "seguro_inicial": "N",
+   "seguro": "N",
+   "base": "N",
+   "justificacion": "Sin antivirus"
+  },
+  {
+   "req": "V12.5.1",
+   "capitulo": "Files and Resources",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Solo imágenes a través de una vista"
+  },
+  {
+   "req": "V12.5.2",
+   "capitulo": "Files and Resources",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "HTML subido ejecutado en la línea base"
+  },
+  {
+   "req": "V12.6.1",
+   "capitulo": "Files and Resources",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "Sin peticiones salientes"
+  },
+  {
+   "req": "V13.1.1",
+   "capitulo": "API and Web Service",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay API"
+  },
+  {
+   "req": "V13.1.3",
+   "capitulo": "API and Web Service",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay API"
+  },
+  {
+   "req": "V13.2.1",
+   "capitulo": "API and Web Service",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay API REST"
+  },
+  {
+   "req": "V13.2.2",
+   "capitulo": "API and Web Service",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay API REST"
+  },
+  {
+   "req": "V13.2.3",
+   "capitulo": "API and Web Service",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay API REST"
+  },
+  {
+   "req": "V13.3.1",
+   "capitulo": "API and Web Service",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay servicios SOAP"
+  },
+  {
+   "req": "V14.2.1",
+   "capitulo": "Configuration",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Versiones fijadas y pip-audit en CI solo en la versión segura"
+  },
+  {
+   "req": "V14.2.2",
+   "capitulo": "Configuration",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Modo de depuración activo en la línea base"
+  },
+  {
+   "req": "V14.2.3",
+   "capitulo": "Configuration",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "Sin recursos en CDN"
+  },
+  {
+   "req": "V14.3.2",
+   "capitulo": "Configuration",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "DEBUG=False"
+  },
+  {
+   "req": "V14.3.3",
+   "capitulo": "Configuration",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "La línea base expone WSGIServer y la versión de CPython"
+  },
+  {
+   "req": "V14.4.1",
+   "capitulo": "Configuration",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Content-Type con charset"
+  },
+  {
+   "req": "V14.4.2",
+   "capitulo": "Configuration",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No hay API"
+  },
+  {
+   "req": "V14.4.3",
+   "capitulo": "Configuration",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "CSP"
+  },
+  {
+   "req": "V14.4.4",
+   "capitulo": "Configuration",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Falta nosniff en los estáticos de la línea base (ZAP)"
+  },
+  {
+   "req": "V14.4.5",
+   "capitulo": "Configuration",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "HSTS"
+  },
+  {
+   "req": "V14.4.6",
+   "capitulo": "Configuration",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "Referrer-Policy same-origin"
+  },
+  {
+   "req": "V14.4.7",
+   "capitulo": "Configuration",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "X-Frame-Options DENY"
+  },
+  {
+   "req": "V14.5.1",
+   "capitulo": "Configuration",
+   "seguro_inicial": "N",
+   "seguro": "C",
+   "base": "N",
+   "justificacion": "Las peticiones con métodos no admitidos se rechazan (405) y se registran"
+  },
+  {
+   "req": "V14.5.2",
+   "capitulo": "Configuration",
+   "seguro_inicial": "C",
+   "seguro": "C",
+   "base": "C",
+   "justificacion": "La cabecera Origin no se usa para autorizar"
+  },
+  {
+   "req": "V14.5.3",
+   "capitulo": "Configuration",
+   "seguro_inicial": "NA",
+   "seguro": "NA",
+   "base": "NA",
+   "justificacion": "No se habilita CORS"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+[run]
+source = accounts, articles, core, config
+omit =
+    */migrations/*
+    */tests.py
+    config/asgi.py
+    config/wsgi.py
+    accounts/management/*

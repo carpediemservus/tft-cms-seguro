@@ -1,0 +1,101 @@
+[
+ {
+  "id": "B01",
+  "hallazgo": "Inyección SQL en la búsqueda pública (extracción de hashes)",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+  "puntuacion": 7.5,
+  "severidad": "High",
+  "rnf": "RNF4",
+  "fuente": "Abuso manual; Bandit B608"
+ },
+ {
+  "id": "B02",
+  "hallazgo": "Escalada de privilegios: cualquier usuario se asigna el rol de administrador",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+  "puntuacion": 8.8,
+  "severidad": "High",
+  "rnf": "RNF3",
+  "fuente": "Abuso manual"
+ },
+ {
+  "id": "B03",
+  "hallazgo": "Clave secreta de Django escrita en el código",
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+  "puntuacion": 7.4,
+  "severidad": "High",
+  "rnf": "RNF7",
+  "fuente": "Bandit B105; check --deploy W009"
+ },
+ {
+  "id": "B04",
+  "hallazgo": "XSS almacenado en el cuerpo de los artículos",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+  "puntuacion": 5.4,
+  "severidad": "Medium",
+  "rnf": "RNF5",
+  "fuente": "Abuso 1"
+ },
+ {
+  "id": "B05",
+  "hallazgo": "Subida de HTML y SVG con script servidos desde /media/",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:N",
+  "puntuacion": 5.4,
+  "severidad": "Medium",
+  "rnf": "RNF6",
+  "fuente": "Abuso 3"
+ },
+ {
+  "id": "B06",
+  "hallazgo": "IDOR: lectura y modificación de borradores ajenos",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+  "puntuacion": 5.4,
+  "severidad": "Medium",
+  "rnf": "RNF3",
+  "fuente": "Abuso 2"
+ },
+ {
+  "id": "B07",
+  "hallazgo": "CSRF mediante GET en publicar y borrar",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:L",
+  "puntuacion": 5.4,
+  "severidad": "Medium",
+  "rnf": "RNF8",
+  "fuente": "Abuso 5"
+ },
+ {
+  "id": "B08",
+  "hallazgo": "Modo de depuración activo: trazas y rutas expuestas",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+  "puntuacion": 5.3,
+  "severidad": "Medium",
+  "rnf": "RNF7",
+  "fuente": "check --deploy W018; abuso manual"
+ },
+ {
+  "id": "B09",
+  "hallazgo": "Autor sin permiso publica artículos",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+  "puntuacion": 4.3,
+  "severidad": "Medium",
+  "rnf": "RNF3",
+  "fuente": "Abuso manual"
+ },
+ {
+  "id": "B10",
+  "hallazgo": "Sin bloqueo por intentos fallidos",
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+  "puntuacion": 4.8,
+  "severidad": "Medium",
+  "rnf": "RNF1",
+  "fuente": "Abuso 4"
+ },
+ {
+  "id": "B11",
+  "hallazgo": "Sin HTTPS, HSTS ni CSP; cookies sin Secure",
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+  "puntuacion": 3.1,
+  "severidad": "Low",
+  "rnf": "RNF2, RNF7",
+  "fuente": "ZAP 10038; check --deploy"
+ }
+]
